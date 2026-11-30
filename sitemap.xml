@@ -1,13 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://minecraftcalculationua228.vercel.app/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://minecraftcalculationua228.vercel.app/feedback.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
+  <url><loc>https://minecraftcalculationua228.vercel.app/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://minecraftcalculationua228.vercel.app/nether.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://minecraftcalculationua228.vercel.app/redstone.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://minecraftcalculationua228.vercel.app/about.html</loc><lastmod>2026-11-30</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://minecraftcalculationua228.vercel.app/feedback.html</loc><lastmod>2026-11-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://minecraftcalculationua228.vercel.app/privacy.html</loc><lastmod>2026-11-30</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

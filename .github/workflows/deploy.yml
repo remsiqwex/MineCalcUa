@@ -1,4 +1,4 @@
-# ЛР №12: CI/CD — перевірка і автоматичний деплой на Vercel після кожного push у main
+# ЛР №12 + РГР: CI/CD — перевірка і автоматичний деплой на Vercel після кожного push у main
 name: CI/CD Production Deploy
 
 on:
@@ -18,21 +18,61 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v5
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
       - name: Required files exist
         run: |
-          for f in index.html feedback.html css/style.css css/tailwind.css js/script.js js/plugins.js js/widget.js js/validation.js js/embeds.js robots.txt sitemap.xml; do
+          for f in index.html nether.html redstone.html about.html feedback.html privacy.html \
+                   css/style.css css/tailwind.css tailwind.config.js src/tailwind.input.css \
+                   js/theme.js js/script.js js/data.js js/plugins.js js/widget.js js/nether.js js/redstone.js js/validation.js js/embeds.js \
+                   data/data.json robots.txt sitemap.xml; do
             test -f "$f" || { echo "::error::Missing file: $f"; exit 1; }
           done
           echo "All required files are present"
 
-      - name: vercel.json is valid JSON
-        run: python3 -m json.tool vercel.json > /dev/null
+      - name: JSON files are valid
+        run: |
+          python3 -m json.tool vercel.json > /dev/null
+          python3 - <<'PY'
+          import json, sys
+          data = json.load(open("data/data.json", encoding="utf-8"))
+          assert isinstance(data.get("tools"), list) and data["tools"], "tools must be a non-empty list"
+          assert isinstance(data.get("reviews"), list) and data["reviews"], "reviews must be a non-empty list"
+          for r in data["reviews"]:
+              assert r.get("author") and r.get("text"), f"review without author/text: {r}"
+              assert 0 <= int(r.get("rating", 0)) <= 5, f"bad rating: {r}"
+          print("data/data.json OK:", len(data["tools"]), "tools,", len(data["reviews"]), "reviews")
+          PY
+
+      - name: JavaScript syntax check
+        run: for f in js/*.js; do node --check "$f" || exit 1; done && echo "JS syntax OK"
+
+      - name: Internal links and assets exist
+        run: |
+          status=0
+          for page in *.html; do
+            # лише відносні посилання: без схеми (https:, mailto:), без якорів і без абсолютних /_vercel/...
+            for ref in $(grep -oE '(href|src)="[^"]+"' "$page" | sed -E 's/^(href|src)="//; s/"$//' | grep -vE '^(#|/|[a-z]+:)' | sed 's/[?#].*//' | sort -u); do
+              test -e "$ref" || { echo "::error file=$page::Broken link: $ref"; status=1; }
+            done
+          done
+          [ $status -eq 0 ] && echo "All internal links OK"
+          exit $status
 
       - name: No Tailwind CDN in production pages
         run: |
-          if grep -nE "<script[^>]*cdn.tailwindcss.com" index.html feedback.html; then
+          if grep -nE "<script[^>]*cdn.tailwindcss.com" *.html; then
             echo "::error::Tailwind CDN must not be used in production"; exit 1
           fi
+
+      - name: Tailwind CSS is up to date
+        run: |
+          npx --yes tailwindcss@3.4.17 -c tailwind.config.js -i src/tailwind.input.css -o /tmp/tailwind.css --minify
+          if cmp -s /tmp/tailwind.css css/tailwind.css; then echo "css/tailwind.css is up to date"
+          else echo "::warning::css/tailwind.css differs from a fresh build — rebuild it locally"; fi
 
   deploy:
     name: Deploy to Vercel
