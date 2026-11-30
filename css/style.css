@@ -168,8 +168,9 @@ h1, h2, h3 {
   background-color: var(--color-border);
 }
 
+/* РГР: білий текст на зеленому індикаторі — контраст 5.5:1 в обох темах (Lighthouse color-contrast) */
 .version-toggle__input:checked + .version-toggle__label {
-  color: var(--color-text);
+  color: #ffffff;
 }
 
 .version-toggle__input:focus-visible + .version-toggle__label {
