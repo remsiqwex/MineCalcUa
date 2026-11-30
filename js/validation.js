@@ -189,7 +189,9 @@ Object.keys(fields).forEach((name) => {
 function updateCounter() {
   const length = fields.message.value.length;
   messageCounter.textContent = `${length} / ${MESSAGE_MAX}`;
-  messageCounter.classList.toggle("text-red-400", length > 0 && fields.message.value.trim().length < MESSAGE_MIN);
+  const tooShort = length > 0 && fields.message.value.trim().length < MESSAGE_MIN;
+  messageCounter.classList.toggle("text-red-600", tooShort);      // світла тема
+  messageCounter.classList.toggle("dark:text-red-400", tooShort); // темна тема
 }
 
 // ---------- 7. Submit ----------

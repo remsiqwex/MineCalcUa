@@ -5,17 +5,19 @@
 
 /* 1. ГЛОБАЛЬНІ ЗМІННІ ---------------------------------- */
 :root {
-  /* Colors: semantic tokens make alternate palettes straightforward. */
+  /* Colors: semantic tokens make alternate palettes straightforward.
+     РГР: :root — світла тема, клас .dark на <html> — темна (Tailwind darkMode: "class") */
+  color-scheme: light;
   --color-primary: #1d793b;
-  --color-accent: #ff5e97;
-  --color-accent-rgb: 255, 94, 151;
+  --color-accent: #c2185b;
+  --color-accent-rgb: 194, 24, 91;
   --color-cta: #2563EB;
-  --color-bg: #1E1E1E;
-  --color-bg-deep: #121212;
-  --color-surface: #262626;
-  --color-text: #f4f4f5;
-  --color-text-muted: #a1a1aa;
-  --color-border: #8e8e98;
+  --color-bg: #f6f7f3;
+  --color-bg-deep: #ffffff;
+  --color-surface: #e9ece4;
+  --color-text: #18181b;
+  --color-text-muted: #52525b;
+  --color-border: #71717a;
   --icon-size: 1rem;
   --icon-color: var(--color-primary);
 
@@ -65,6 +67,24 @@
   --transition: 0.2s ease;
   --transition-toggle: 0.3s ease;
   --transition-menu: 0.3s ease;
+}
+
+/* Темна тема (за замовчуванням) — дизайн-токени з Figma (ЛР №4) */
+.dark {
+  color-scheme: dark;
+  --color-accent: #ff5e97;
+  --color-accent-rgb: 255, 94, 151;
+  --color-bg: #1E1E1E;
+  --color-bg-deep: #121212;
+  --color-surface: #262626;
+  --color-text: #f4f4f5;
+  --color-text-muted: #a1a1aa;
+  --color-border: #8e8e98;
+}
+
+/* Плавна зміна кольорів під час перемикання теми */
+body {
+  transition: background-color var(--transition), color var(--transition);
 }
 
 /* 2. СКИДАННЯ І БАЗА ----------------------------------- */
@@ -410,4 +430,18 @@ h1, h2, h3 {
   content: "";
   position: absolute;
   inset: -8px;
+}
+
+/* 11. РГР: КАТАЛОГ З data.json ----------------------- */
+/* Інструмент у розробці — без посилання, пунктирна рамка */
+.tile--soon {
+  border: var(--border-width) dashed var(--color-border);
+  background-color: transparent;
+  color: var(--color-text-muted);
+}
+
+.tile--soon:hover,
+.tile--soon:active {
+  border-color: var(--color-border);
+  background-color: transparent;
 }

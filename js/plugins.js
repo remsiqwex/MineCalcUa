@@ -43,6 +43,20 @@ function initPlugins() {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---------- 1. Swiper: слайдер відгуків ----------
+  // РГР: слайди рендерить js/data.js з data.json, тому Swiper стартує лише після події reviews:rendered
+  if (!document.querySelector(".reviews-swiper")) {
+    // на сторінці немає слайдера
+  } else if (!window.__reviewsRendered) {
+    document.addEventListener("reviews:rendered", () => initSwiper(reduceMotion), { once: true });
+  } else {
+    initSwiper(reduceMotion);
+  }
+
+  initGallery();
+  initTyped(reduceMotion);
+}
+
+function initSwiper(reduceMotion) {
   if (typeof Swiper !== "undefined") {
     new Swiper(".reviews-swiper", {
       loop: true,              // після останнього слайда — знову перший
@@ -78,7 +92,9 @@ function initPlugins() {
   } else {
     console.warn("Swiper не завантажився з CDN");
   }
+}
 
+function initGallery() {
   // ---------- 2. Fancybox: галерея «Натхнення для будівель» ----------
   if (typeof Fancybox !== "undefined") {
     Fancybox.bind("[data-fancybox='builds']", {
@@ -99,7 +115,9 @@ function initPlugins() {
   } else {
     console.warn("Fancybox не завантажився з CDN");
   }
+}
 
+function initTyped(reduceMotion) {
   // ---------- 3. Typed.js: ефект друку в головному заголовку ----------
   if (typeof Typed !== "undefined" && !reduceMotion && document.querySelector("#typed-text")) {
     new Typed("#typed-text", {

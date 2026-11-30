@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <!-- РГР: тема ставиться до першої відмальовки, щоб не було «блимання» (див. js/theme.js) -->
+  <script>try{var t=localStorage.getItem("minecalc-theme");if(t==="light"||(!t&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.classList.remove("dark")}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Калькулятор затримок редстоуну Minecraft: скільки триває ланцюг повторювачів і скільки повторювачів потрібно для заданого часу.">
+  <title>Калькулятор затримок редстоуну | MineCalc UA</title>
+  <link rel="canonical" href="https://minecraftcalculationua228.vercel.app/redstone.html">
+  <link rel="icon" href="assets/images/favicon-64.png" type="image/png">
+  <meta name="theme-color" content="#121212">
+  <!-- Open Graph і Twitter Card: картка сторінки в соцмережах і месенджерах -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MineCalc UA">
+  <meta property="og:title" content="Калькулятор затримок редстоуну — MineCalc UA">
+  <meta property="og:description" content="Калькулятор затримок редстоуну Minecraft: скільки триває ланцюг повторювачів і скільки повторювачів потрібно для заданого часу.">
+  <meta property="og:url" content="https://minecraftcalculationua228.vercel.app/redstone.html">
+  <meta property="og:image" content="https://minecraftcalculationua228.vercel.app/assets/images/hero-banner.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="776">
+  <meta property="og:image:alt" content="Банер MineCalc UA з пейзажем Minecraft">
+  <meta property="og:locale" content="uk_UA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Калькулятор затримок редстоуну — MineCalc UA">
+  <meta name="twitter:description" content="Калькулятор затримок редстоуну Minecraft: скільки триває ланцюг повторювачів і скільки повторювачів потрібно для заданого часу.">
+  <meta name="twitter:image" content="https://minecraftcalculationua228.vercel.app/assets/images/hero-banner.jpg">
+  <!-- РГР: Vercel Web Analytics (без cookie, агреговані перегляди сторінок) -->
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <!-- Шрифти: Unbounded (заголовки), Plus Jakarta Sans (текст) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Unbounded:wght@600;700&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Unbounded:wght@600;700&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"></noscript>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body>
+
+  <a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:text-white" href="#main">Перейти до вмісту</a>
+
+  <!-- Шапка сайту (спільна для всіх сторінок) -->
+  <header class="sticky top-0 z-10 border-b border-[rgba(var(--color-accent-rgb),0.4)] bg-[var(--color-bg-deep)] shadow-[var(--shadow-header-glow)]">
+    <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8 md:flex-nowrap md:gap-4">
+      <a class="flex items-center gap-2 rounded text-sm font-semibold transition-colors hover:text-[var(--color-text-muted)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-text)]" href="index.html">
+        <img src="assets/images/logo-96.webp" alt="MineCalc UA" width="40" height="40">
+        <span class="hidden lg:inline">Грай без помилок</span>
+      </a>
+
+      <nav class="order-3 hidden w-full md:order-none md:flex md:w-auto md:flex-1 md:justify-center md:overflow-x-auto lg:flex-none lg:overflow-visible" id="primary-navigation" aria-label="Основна навігація">
+        <ul class="flex flex-col gap-1 py-2 md:flex-row md:items-center md:justify-center md:gap-2 md:whitespace-nowrap lg:gap-4">
+          <li><a class="block rounded px-4 py-2 text-sm font-medium !text-[var(--color-text-muted)] transition-colors hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] aria-[current=page]:!text-[var(--color-text)] md:px-2" href="index.html">Головна</a></li>
+          <li><a class="block rounded px-4 py-2 text-sm font-medium !text-[var(--color-text-muted)] transition-colors hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] aria-[current=page]:!text-[var(--color-text)] md:px-2" href="nether.html">Конвертер</a></li>
+          <li><a class="block rounded px-4 py-2 text-sm font-medium !text-[var(--color-text-muted)] transition-colors hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] aria-[current=page]:!text-[var(--color-text)] md:px-2" href="index.html#calculator">Ресурси</a></li>
+          <li><a class="block rounded px-4 py-2 text-sm font-medium !text-[var(--color-text-muted)] transition-colors hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] aria-[current=page]:!text-[var(--color-text)] md:px-2" href="redstone.html" aria-current="page">Редстоун</a></li>
+          <li><a class="block rounded px-4 py-2 text-sm font-medium !text-[var(--color-text-muted)] transition-colors hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] aria-[current=page]:!text-[var(--color-text)] md:px-2" href="about.html">Про проєкт</a></li>
+          <li><a class="block rounded px-4 py-2 text-sm font-medium !text-[var(--color-text-muted)] transition-colors hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] aria-[current=page]:!text-[var(--color-text)] md:px-2" href="feedback.html">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <div class="ml-auto flex items-center gap-2 md:ml-0">
+        <!-- РГР: перемикач теми (js/theme.js). Іконка змінюється утилітами dark: -->
+        <button class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-[var(--color-text)] transition-colors hover:bg-[var(--color-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-text)]" type="button" data-theme-toggle aria-pressed="true" aria-label="Увімкнути світлу тему">
+          <svg class="hidden h-6 w-6 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          <svg class="h-6 w-6 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+        </button>
+        <button
+          class="menu-toggle inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-[var(--color-text)] transition-colors hover:bg-[var(--color-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-text)] md:hidden"
+          type="button"
+          aria-label="Відкрити меню"
+          aria-controls="primary-navigation"
+          aria-expanded="false"
+        >
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+
+    <header class="mb-8 flex max-w-3xl flex-col gap-3">
+      <p class="text-sm font-semibold uppercase tracking-wide text-[var(--color-accent)]">Інструмент</p>
+      <h1 class="text-[length:var(--font-size-h1)] font-bold">Калькулятор затримок редстоуну</h1>
+      <p class="text-[var(--color-text-muted)]">Порахуйте, скільки часу сигнал іде ланцюгом повторювачів, або дізнайтесь, скільки повторювачів поставити, щоб отримати потрібну затримку.</p>
+    </header>
+
+    <section class="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_340px]" aria-labelledby="rs-title">
+      <h2 class="sr-only" id="rs-title">Калькулятор</h2>
+
+      <form class="flex flex-col gap-5 rounded-[var(--radius-md)] bg-[var(--color-surface)] p-5 sm:p-6" id="rs-form" novalidate>
+        <fieldset>
+          <legend class="mb-2 text-sm font-semibold">Що рахуємо</legend>
+          <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <label class="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-lg border-2 border-[var(--color-border)] px-4 py-2 has-[:checked]:border-[var(--color-primary)] has-[:checked]:bg-[var(--color-bg)]">
+              <input class="h-5 w-5 accent-[var(--color-primary)]" type="radio" name="mode" value="chain" checked>
+              <span>Час ланцюга</span>
+            </label>
+            <label class="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-lg border-2 border-[var(--color-border)] px-4 py-2 has-[:checked]:border-[var(--color-primary)] has-[:checked]:bg-[var(--color-bg)]">
+              <input class="h-5 w-5 accent-[var(--color-primary)]" type="radio" name="mode" value="target">
+              <span>Повторювачі для часу</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Режим 1: ланцюг → час -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3" data-mode="chain">
+          <div class="flex flex-col gap-2">
+            <label class="text-sm text-[var(--color-text-muted)]" for="rs-repeaters">Повторювачів</label>
+            <input class="rs-num min-h-[48px] w-full rounded-lg border-2 border-gray-600 bg-[var(--color-bg)] px-4 py-3 text-base text-[var(--color-text)] hover:border-gray-400 focus:outline-none focus-visible:border-blue-400 focus-visible:ring-4 focus-visible:ring-blue-500/30" id="rs-repeaters" type="text" inputmode="numeric" maxlength="4" value="5" autocomplete="off" aria-describedby="rs-repeaters-error" aria-invalid="false">
+            <p class="hidden text-sm text-red-600 dark:text-red-400" id="rs-repeaters-error" aria-live="polite"></p>
+          </div>
+          <div class="flex flex-col gap-2">
+            <label class="text-sm text-[var(--color-text-muted)]" for="rs-ticks">Положення кожного</label>
+            <select class="min-h-[48px] w-full cursor-pointer rounded-lg border-2 border-gray-600 bg-[var(--color-bg)] px-4 py-3 text-base text-[var(--color-text)] hover:border-gray-400 focus:outline-none focus-visible:border-blue-400 focus-visible:ring-4 focus-visible:ring-blue-500/30" id="rs-ticks">
+              <option value="1">1 такт (0,1 с)</option>
+              <option value="2">2 такти (0,2 с)</option>
+              <option value="3">3 такти (0,3 с)</option>
+              <option value="4" selected>4 такти (0,4 с)</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-2">
+            <label class="text-sm text-[var(--color-text-muted)]" for="rs-comparators">Компараторів</label>
+            <input class="rs-num min-h-[48px] w-full rounded-lg border-2 border-gray-600 bg-[var(--color-bg)] px-4 py-3 text-base text-[var(--color-text)] hover:border-gray-400 focus:outline-none focus-visible:border-blue-400 focus-visible:ring-4 focus-visible:ring-blue-500/30" id="rs-comparators" type="text" inputmode="numeric" maxlength="4" value="0" autocomplete="off" aria-describedby="rs-comparators-error" aria-invalid="false">
+            <p class="hidden text-sm text-red-600 dark:text-red-400" id="rs-comparators-error" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- Режим 2: час → повторювачі -->
+        <div class="hidden flex-col gap-2" data-mode="target">
+          <label class="text-sm text-[var(--color-text-muted)]" for="rs-seconds">Потрібна затримка, секунд</label>
+          <input class="rs-num min-h-[48px] w-full rounded-lg border-2 border-gray-600 bg-[var(--color-bg)] px-4 py-3 text-base text-[var(--color-text)] hover:border-gray-400 focus:outline-none focus-visible:border-blue-400 focus-visible:ring-4 focus-visible:ring-blue-500/30 sm:max-w-xs" id="rs-seconds" type="text" inputmode="decimal" maxlength="6" value="2,5" autocomplete="off" aria-describedby="rs-seconds-hint rs-seconds-error" aria-invalid="false">
+          <p class="text-xs text-[var(--color-text-muted)]" id="rs-seconds-hint">Від 0,1 до 120 с, крок 0,1 с (один редстоун-такт).</p>
+          <p class="hidden text-sm text-red-600 dark:text-red-400" id="rs-seconds-error" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="flex flex-col gap-4 rounded-[var(--radius-md)] border border-[var(--color-primary)] bg-[var(--color-bg-deep)] p-5 sm:p-6" aria-live="polite" aria-atomic="true">
+        <p class="text-sm font-semibold uppercase tracking-wide text-[var(--color-text-muted)]" id="rs-out-label">Затримка ланцюга</p>
+        <p class="break-words font-[var(--font-heading)] text-4xl font-bold" id="rs-out-main">—</p>
+        <dl class="flex flex-col gap-3 border-t border-[var(--color-surface)] pt-4 text-sm" id="rs-out-list"></dl>
+        <p class="text-xs text-[var(--color-text-muted)]" id="rs-note"></p>
+      </div>
+    </section>
+
+    <section class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3" aria-labelledby="rs-how">
+      <h2 class="section-title md:col-span-3" id="rs-how">Шпаргалка</h2>
+      <article class="rounded-[var(--radius-md)] bg-[var(--color-surface)] p-5">
+        <h3 class="mb-2 text-lg font-semibold">Такти</h3>
+        <p class="text-sm text-[var(--color-text-muted)]">1 редстоун-такт = 2 ігрові такти = 0,1 секунди. За секунду проходить 10 редстоун-тактів.</p>
+      </article>
+      <article class="rounded-[var(--radius-md)] bg-[var(--color-surface)] p-5">
+        <h3 class="mb-2 text-lg font-semibold">Повторювач</h3>
+        <p class="text-sm text-[var(--color-text-muted)]">Має 4 положення: 1–4 такти. Клацніть правою кнопкою, щоб перемкнути. Також він відновлює силу сигналу до 15.</p>
+      </article>
+      <article class="rounded-[var(--radius-md)] bg-[var(--color-surface)] p-5">
+        <h3 class="mb-2 text-lg font-semibold">Компаратор</h3>
+        <p class="text-sm text-[var(--color-text-muted)]">Завжди додає 1 такт затримки. Корисний, коли потрібен не повторювач, а порівняння сигналів.</p>
+      </article>
+    </section>
+  </main>
+
+  <!-- Підвал (спільний для всіх сторінок) -->
+  <footer class="border-t border-[var(--color-surface)] bg-[var(--color-bg-deep)] py-6 md:py-12">
+    <div class="mx-auto grid w-full max-w-6xl grid-cols-2 gap-4 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
+      <div class="col-span-full grid grid-cols-2 gap-4 lg:col-span-3 lg:grid-cols-3">
+        <nav aria-label="Інструменти">
+          <h2 class="mb-2 font-[var(--font-body)] text-base font-semibold">Інструменти</h2>
+          <ul class="flex flex-col gap-y-1 md:gap-y-2">
+            <li><a class="[transition:color_var(--transition)] !text-[var(--color-text-muted)] hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text)] text-[length:var(--font-size-small)] aria-[current=page]:!text-[var(--color-text)]" href="nether.html">Конвертер</a></li>
+            <li><a class="[transition:color_var(--transition)] !text-[var(--color-text-muted)] hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text)] text-[length:var(--font-size-small)] aria-[current=page]:!text-[var(--color-text)]" href="index.html#calculator">Ресурси</a></li>
+            <li><a class="[transition:color_var(--transition)] !text-[var(--color-text-muted)] hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text)] text-[length:var(--font-size-small)] aria-[current=page]:!text-[var(--color-text)]" href="redstone.html" aria-current="page">Редстоун</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Проєкт">
+          <h2 class="mb-2 font-[var(--font-body)] text-base font-semibold">Проєкт</h2>
+          <ul class="flex flex-col gap-y-1 md:gap-y-2">
+            <li><a class="[transition:color_var(--transition)] !text-[var(--color-text-muted)] hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text)] text-[length:var(--font-size-small)] aria-[current=page]:!text-[var(--color-text)]" href="about.html"><i class="fa-solid fa-circle-info mr-2 text-[var(--icon-color)]" aria-hidden="true"></i>Про проєкт</a></li>
+            <li><a class="[transition:color_var(--transition)] !text-[var(--color-text-muted)] hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text)] text-[length:var(--font-size-small)] aria-[current=page]:!text-[var(--color-text)]" href="feedback.html"><i class="fa-solid fa-envelope mr-2 text-[var(--icon-color)]" aria-hidden="true"></i>Зворотний зв'язок</a></li>
+            <li><a class="[transition:color_var(--transition)] !text-[var(--color-text-muted)] hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text)] text-[length:var(--font-size-small)] aria-[current=page]:!text-[var(--color-text)]" href="https://forms.gle/XHbDWPuHxU9ZtZ6y7" target="_blank" rel="noopener noreferrer">Приєднатись</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Правова інформація">
+          <h2 class="mb-2 font-[var(--font-body)] text-base font-semibold">Правова інформація</h2>
+          <ul class="flex flex-col gap-y-1 md:gap-y-2">
+            <li><a class="[transition:color_var(--transition)] !text-[var(--color-text-muted)] hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text)] text-[length:var(--font-size-small)] aria-[current=page]:!text-[var(--color-text)]" href="privacy.html"><i class="fa-solid fa-shield-halved mr-2 text-[var(--icon-color)]" aria-hidden="true"></i>Конфіденційність</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="col-span-full mt-0 text-[length:var(--font-size-small)] text-[var(--color-text-muted)] lg:col-span-1">Не є офіційним продуктом Mojang / Microsoft. Усі права належать їхнім власникам. © 2026 MineCalc UA</p>
+    </div>
+  </footer>
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/script.js" defer></script>
+  <script src="js/redstone.js" defer></script>
+</body>
+</html>

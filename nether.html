@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <!-- РГР: тема ставиться до першої відмальовки, щоб не було «блимання» (див. js/theme.js) -->
+  <script>try{var t=localStorage.getItem("minecalc-theme");if(t==="light"||(!t&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.classList.remove("dark")}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Конвертер координат Minecraft: перерахунок між Верхнім світом і Незером (1:8) для точного з'єднання порталів. Java і Bedrock.">
+  <title>Конвертер координат Незеру | MineCalc UA</title>
+  <link rel="canonical" href="https://minecraftcalculationua228.vercel.app/nether.html">
+  <link rel="icon" href="assets/images/favicon-64.png" type="image/png">
+  <meta name="theme-color" content="#121212">
+  <!-- Open Graph і Twitter Card: картка сторінки в соцмережах і месенджерах -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MineCalc UA">
+  <meta property="og:title" content="Конвертер координат Незеру — MineCalc UA">
+  <meta property="og:description" content="Конвертер координат Minecraft: перерахунок між Верхнім світом і Незером (1:8) для точного з'єднання порталів. Java і Bedrock.">
+  <meta property="og:url" content="https://minecraftcalculationua228.vercel.app/nether.html">
+  <meta property="og:image" content="https://minecraftcalculationua228.vercel.app/assets/images/hero-banner.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="776">
+  <meta property="og:image:alt" content="Банер MineCalc UA з пейзажем Minecraft">
+  <meta property="og:locale" content="uk_UA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Конвертер координат Незеру — MineCalc UA">
+  <meta name="twitter:description" content="Конвертер координат Minecraft: перерахунок між Верхнім світом і Незером (1:8) для точного з'єднання порталів. Java і Bedrock.">
+  <meta name="twitter:image" content="https://minecraftcalculationua228.vercel.app/assets/images/hero-banner.jpg">
+  <!-- РГР: Vercel Web Analytics (без cookie, агреговані перегляди сторінок) -->
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <!-- Шрифти: Unbounded (заголовки), Plus Jakarta Sans (текст) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Unbounded:wght@600;700&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Unbounded:wght@600;700&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"></noscript>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body>
+
+  <a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:text-white" href="#main">Перейти до вмісту</a>
+
+  <!-- Шапка сайту (спільна для всіх сторінок) -->
+  <header class="sticky top-0 z-10 border-b border-[rgba(var(--color-accent-rgb),0.4)] bg-[var(--color-bg-deep)] shadow-[var(--shadow-header-glow)]">
+    <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8 md:flex-nowrap md:gap-4">
+      <a class="flex items-center gap-2 rounded text-sm font-semibold transition-colors hover:text-[var(--color-text-muted)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-text)]" href="index.html">
+        <img src="assets/images/logo-96.webp" alt="MineCalc UA" width="40" height="40">
+        <span class="hidden lg:inline">Грай без помилок</span>
+      </a>
+
+      <nav class="order-3 hidden w-full md:order-none md:flex md:w-auto md:flex-1 md:justify-center md:overflow-x-auto lg:flex-none lg:overflow-visible" id="primary-navigation" aria-label="Основна навігація">
+        <ul class="flex flex-col gap-1 py-2 md:flex-row md:items-center md:justify-center md:gap-2 md:whitespace-nowrap lg:gap-4">
+          <li><a class="block rounded px-4 py-2 text-sm font-medium !text-[var(--color-text-muted)] transition-colors hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] aria-[current=page]:!text-[var(--color-text)] md:px-2" href="index.html">Головна</a></li>
+          <li><a class="block rounded px-4 py-2 text-sm font-medium !text-[var(--color-text-muted)] transition-colors hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] aria-[current=page]:!text-[var(--color-text)] md:px-2" href="nether.html" aria-current="page">Конвертер</a></li>
+          <li><a class="block rounded px-4 py-2 text-sm font-medium !text-[var(--color-text-muted)] transition-colors hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] aria-[current=page]:!text-[var(--color-text)] md:px-2" href="index.html#calculator">Ресурси</a></li>
+          <li><a class="block rounded px-4 py-2 text-sm font-medium !text-[var(--color-text-muted)] transition-colors hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] aria-[current=page]:!text-[var(--color-text)] md:px-2" href="redstone.html">Редстоун</a></li>
+          <li><a class="block rounded px-4 py-2 text-sm font-medium !text-[var(--color-text-muted)] transition-colors hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] aria-[current=page]:!text-[var(--color-text)] md:px-2" href="about.html">Про проєкт</a></li>
+          <li><a class="block rounded px-4 py-2 text-sm font-medium !text-[var(--color-text-muted)] transition-colors hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] aria-[current=page]:!text-[var(--color-text)] md:px-2" href="feedback.html">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <div class="ml-auto flex items-center gap-2 md:ml-0">
+        <!-- РГР: перемикач теми (js/theme.js). Іконка змінюється утилітами dark: -->
+        <button class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-[var(--color-text)] transition-colors hover:bg-[var(--color-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-text)]" type="button" data-theme-toggle aria-pressed="true" aria-label="Увімкнути світлу тему">
+          <svg class="hidden h-6 w-6 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          <svg class="h-6 w-6 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+        </button>
+        <button
+          class="menu-toggle inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-[var(--color-text)] transition-colors hover:bg-[var(--color-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-text)] md:hidden"
+          type="button"
+          aria-label="Відкрити меню"
+          aria-controls="primary-navigation"
+          aria-expanded="false"
+        >
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+
+    <header class="mb-8 flex max-w-3xl flex-col gap-3">
+      <p class="text-sm font-semibold uppercase tracking-wide text-[var(--color-accent)]">Інструмент</p>
+      <h1 class="text-[length:var(--font-size-h1)] font-bold">Конвертер координат Незеру</h1>
+      <p class="text-[var(--color-text-muted)]">Один блок у Незері дорівнює восьми блокам у Верхньому світі. Введіть координати порталу — отримайте точку, де будувати парний портал, щоб вони з'єдналися правильно.</p>
+    </header>
+
+    <!-- Віджет конвертера (js/nether.js) -->
+    <section class="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_340px]" id="converter" aria-labelledby="converter-title">
+      <h2 class="sr-only" id="converter-title">Конвертер</h2>
+
+      <form class="flex flex-col gap-5 rounded-[var(--radius-md)] bg-[var(--color-surface)] p-5 sm:p-6" id="nether-form" novalidate>
+        <fieldset class="flex flex-col gap-2">
+          <legend class="mb-2 text-sm font-semibold">Напрям перерахунку</legend>
+          <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <label class="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-lg border-2 border-[var(--color-border)] px-4 py-2 has-[:checked]:border-[var(--color-primary)] has-[:checked]:bg-[var(--color-bg)]">
+              <input class="h-5 w-5 accent-[var(--color-primary)]" type="radio" name="direction" value="toNether" checked>
+              <span>Світ → Незер <span class="text-[var(--color-text-muted)]">(÷ 8)</span></span>
+            </label>
+            <label class="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-lg border-2 border-[var(--color-border)] px-4 py-2 has-[:checked]:border-[var(--color-primary)] has-[:checked]:bg-[var(--color-bg)]">
+              <input class="h-5 w-5 accent-[var(--color-primary)]" type="radio" name="direction" value="toOverworld">
+              <span>Незер → Світ <span class="text-[var(--color-text-muted)]">(× 8)</span></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="flex flex-col gap-2">
+          <label class="text-sm font-semibold" for="nether-paste">Швидке введення</label>
+          <input class="min-h-[48px] w-full rounded-lg border-2 border-gray-600 bg-[var(--color-bg)] px-4 py-3 text-base text-[var(--color-text)] placeholder:text-gray-500 hover:border-gray-400 focus:outline-none focus-visible:border-blue-400 focus-visible:ring-4 focus-visible:ring-blue-500/30" id="nether-paste" type="text" autocomplete="off" spellcheck="false" maxlength="80" placeholder="Напр. 1250 64 -830 або /tp @s 1250 64 -830" aria-describedby="nether-paste-hint nether-paste-error" aria-invalid="false">
+          <p class="text-xs text-[var(--color-text-muted)]" id="nether-paste-hint">Вставте три числа з екрана F3 або команду /tp — поля нижче заповняться самі.</p>
+          <p class="hidden text-sm text-red-600 dark:text-red-400" id="nether-paste-error" aria-live="polite"></p>
+        </div>
+
+        <fieldset class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <legend class="mb-2 text-sm font-semibold">Координати порталу</legend>
+          <div class="flex flex-col gap-2">
+            <label class="text-sm text-[var(--color-text-muted)]" for="nether-x">X</label>
+            <input class="coord min-h-[48px] w-full rounded-lg border-2 border-gray-600 bg-[var(--color-bg)] px-4 py-3 text-base text-[var(--color-text)] hover:border-gray-400 focus:outline-none focus-visible:border-blue-400 focus-visible:ring-4 focus-visible:ring-blue-500/30" id="nether-x" name="x" type="text" autocomplete="off" maxlength="14" value="1250" aria-describedby="nether-x-error" aria-invalid="false">
+            <p class="hidden text-sm text-red-600 dark:text-red-400" id="nether-x-error" aria-live="polite"></p>
+          </div>
+          <div class="flex flex-col gap-2">
+            <label class="text-sm text-[var(--color-text-muted)]" for="nether-y">Y (висота)</label>
+            <input class="coord min-h-[48px] w-full rounded-lg border-2 border-gray-600 bg-[var(--color-bg)] px-4 py-3 text-base text-[var(--color-text)] hover:border-gray-400 focus:outline-none focus-visible:border-blue-400 focus-visible:ring-4 focus-visible:ring-blue-500/30" id="nether-y" name="y" type="text" autocomplete="off" maxlength="10" value="64" aria-describedby="nether-y-error" aria-invalid="false">
+            <p class="hidden text-sm text-red-600 dark:text-red-400" id="nether-y-error" aria-live="polite"></p>
+          </div>
+          <div class="flex flex-col gap-2">
+            <label class="text-sm text-[var(--color-text-muted)]" for="nether-z">Z</label>
+            <input class="coord min-h-[48px] w-full rounded-lg border-2 border-gray-600 bg-[var(--color-bg)] px-4 py-3 text-base text-[var(--color-text)] hover:border-gray-400 focus:outline-none focus-visible:border-blue-400 focus-visible:ring-4 focus-visible:ring-blue-500/30" id="nether-z" name="z" type="text" autocomplete="off" maxlength="14" value="-830" aria-describedby="nether-z-error" aria-invalid="false">
+            <p class="hidden text-sm text-red-600 dark:text-red-400" id="nether-z-error" aria-live="polite"></p>
+          </div>
+        </fieldset>
+
+        <div class="flex flex-col gap-2 sm:flex-row">
+          <button class="min-h-[48px] rounded-lg border-2 border-[var(--color-border)] px-5 py-2 font-semibold transition-colors hover:border-[var(--color-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text)]" type="button" id="nether-swap">
+            <i class="fa-solid fa-right-left mr-2" aria-hidden="true"></i>Поміняти напрям
+          </button>
+        </div>
+      </form>
+
+      <!-- Результат -->
+      <div class="flex flex-col gap-4 rounded-[var(--radius-md)] border border-[var(--color-primary)] bg-[var(--color-bg-deep)] p-5 sm:p-6">
+        <div aria-live="polite" aria-atomic="true" class="flex flex-col gap-4">
+          <p class="text-sm font-semibold uppercase tracking-wide text-[var(--color-text-muted)]" id="nether-result-title">Будуйте портал у Незері</p>
+          <dl class="grid grid-cols-3 gap-3 text-center">
+            <div class="rounded-lg bg-[var(--color-surface)] p-3"><dt class="text-xs text-[var(--color-text-muted)]">X</dt><dd class="break-words text-xl font-bold" id="nether-out-x">—</dd></div>
+            <div class="rounded-lg bg-[var(--color-surface)] p-3"><dt class="text-xs text-[var(--color-text-muted)]">Y</dt><dd class="break-words text-xl font-bold" id="nether-out-y">—</dd></div>
+            <div class="rounded-lg bg-[var(--color-surface)] p-3"><dt class="text-xs text-[var(--color-text-muted)]">Z</dt><dd class="break-words text-xl font-bold" id="nether-out-z">—</dd></div>
+          </dl>
+          <p class="text-xs text-[var(--color-text-muted)]" id="nether-note"></p>
+        </div>
+        <button class="min-h-[48px] rounded-lg bg-[var(--color-primary)] px-5 py-2 font-semibold text-white transition-colors hover:bg-green-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-green-400/60 disabled:cursor-not-allowed disabled:opacity-60" type="button" id="nether-copy">
+          <i class="fa-regular fa-copy mr-2" aria-hidden="true"></i>Копіювати команду /tp
+        </button>
+        <p class="min-h-[1.25rem] text-sm text-[var(--color-text-muted)]" id="nether-copy-status" role="status"></p>
+
+        <form class="flex flex-col gap-2 border-t border-[var(--color-surface)] pt-4" id="portal-save" novalidate>
+          <label class="text-sm font-semibold" for="portal-name">Назва порталу</label>
+          <div class="flex gap-2">
+            <input class="min-h-[44px] w-full min-w-0 rounded-lg border-2 border-gray-600 bg-[var(--color-bg)] px-3 py-2 text-base text-[var(--color-text)] placeholder:text-gray-500 focus:outline-none focus-visible:border-blue-400 focus-visible:ring-4 focus-visible:ring-blue-500/30" id="portal-name" type="text" maxlength="30" placeholder="Напр. База біля моря" aria-describedby="portal-name-error" aria-invalid="false">
+            <button class="min-h-[44px] shrink-0 rounded-lg border-2 border-[var(--color-border)] px-4 font-semibold hover:border-[var(--color-accent)]" type="submit">Зберегти</button>
+          </div>
+          <p class="hidden text-sm text-red-600 dark:text-red-400" id="portal-name-error" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Збережені портали (localStorage) -->
+    <section class="mt-12" aria-labelledby="portals-title">
+      <div class="mb-4 flex items-center justify-between gap-4">
+        <h2 class="section-title" id="portals-title">Мої портали</h2>
+        <button class="hidden min-h-[44px] rounded-lg px-3 text-sm text-[var(--color-text-muted)] underline underline-offset-2 hover:text-[var(--color-text)]" type="button" id="portals-clear">Очистити все</button>
+      </div>
+      <p class="text-sm text-[var(--color-text-muted)]" id="portals-empty">Тут з'являться збережені портали. Вони зберігаються лише у вашому браузері.</p>
+      <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" id="portals-list"></ul>
+    </section>
+
+    <!-- Пояснення -->
+    <section class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3" aria-labelledby="how-title">
+      <h2 class="section-title md:col-span-3" id="how-title">Як це працює</h2>
+      <article class="rounded-[var(--radius-md)] bg-[var(--color-surface)] p-5">
+        <h3 class="mb-2 text-lg font-semibold">Масштаб 1 : 8</h3>
+        <p class="text-sm text-[var(--color-text-muted)]">X і Z діляться на 8 при переході в Незер і множаться на 8 при поверненні. Висота Y не змінюється.</p>
+      </article>
+      <article class="rounded-[var(--radius-md)] bg-[var(--color-surface)] p-5">
+        <h3 class="mb-2 text-lg font-semibold">Від'ємні координати</h3>
+        <p class="text-sm text-[var(--color-text-muted)]">Гра округлює вниз (floor): −830 ÷ 8 = −103,75 → −104, а не −103. Саме тут найчастіше помиляються.</p>
+      </article>
+      <article class="rounded-[var(--radius-md)] bg-[var(--color-surface)] p-5">
+        <h3 class="mb-2 text-lg font-semibold">Стеля Незеру</h3>
+        <p class="text-sm text-[var(--color-text-muted)]">Вище Y = 127 у Незері лежить бедрок. Портал над стелею працює, але туди складно дістатися — конвертер попередить.</p>
+      </article>
+    </section>
+  </main>
+
+  <!-- Підвал (спільний для всіх сторінок) -->
+  <footer class="border-t border-[var(--color-surface)] bg-[var(--color-bg-deep)] py-6 md:py-12">
+    <div class="mx-auto grid w-full max-w-6xl grid-cols-2 gap-4 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
+      <div class="col-span-full grid grid-cols-2 gap-4 lg:col-span-3 lg:grid-cols-3">
+        <nav aria-label="Інструменти">
+          <h2 class="mb-2 font-[var(--font-body)] text-base font-semibold">Інструменти</h2>
+          <ul class="flex flex-col gap-y-1 md:gap-y-2">
+            <li><a class="[transition:color_var(--transition)] !text-[var(--color-text-muted)] hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text)] text-[length:var(--font-size-small)] aria-[current=page]:!text-[var(--color-text)]" href="nether.html" aria-current="page">Конвертер</a></li>
+            <li><a class="[transition:color_var(--transition)] !text-[var(--color-text-muted)] hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text)] text-[length:var(--font-size-small)] aria-[current=page]:!text-[var(--color-text)]" href="index.html#calculator">Ресурси</a></li>
+            <li><a class="[transition:color_var(--transition)] !text-[var(--color-text-muted)] hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text)] text-[length:var(--font-size-small)] aria-[current=page]:!text-[var(--color-text)]" href="redstone.html">Редстоун</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Проєкт">
+          <h2 class="mb-2 font-[var(--font-body)] text-base font-semibold">Проєкт</h2>
+          <ul class="flex flex-col gap-y-1 md:gap-y-2">
+            <li><a class="[transition:color_var(--transition)] !text-[var(--color-text-muted)] hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text)] text-[length:var(--font-size-small)] aria-[current=page]:!text-[var(--color-text)]" href="about.html"><i class="fa-solid fa-circle-info mr-2 text-[var(--icon-color)]" aria-hidden="true"></i>Про проєкт</a></li>
+            <li><a class="[transition:color_var(--transition)] !text-[var(--color-text-muted)] hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text)] text-[length:var(--font-size-small)] aria-[current=page]:!text-[var(--color-text)]" href="feedback.html"><i class="fa-solid fa-envelope mr-2 text-[var(--icon-color)]" aria-hidden="true"></i>Зворотний зв'язок</a></li>
+            <li><a class="[transition:color_var(--transition)] !text-[var(--color-text-muted)] hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text)] text-[length:var(--font-size-small)] aria-[current=page]:!text-[var(--color-text)]" href="https://forms.gle/XHbDWPuHxU9ZtZ6y7" target="_blank" rel="noopener noreferrer">Приєднатись</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Правова інформація">
+          <h2 class="mb-2 font-[var(--font-body)] text-base font-semibold">Правова інформація</h2>
+          <ul class="flex flex-col gap-y-1 md:gap-y-2">
+            <li><a class="[transition:color_var(--transition)] !text-[var(--color-text-muted)] hover:!text-[var(--color-text)] focus-visible:!text-[var(--color-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text)] text-[length:var(--font-size-small)] aria-[current=page]:!text-[var(--color-text)]" href="privacy.html"><i class="fa-solid fa-shield-halved mr-2 text-[var(--icon-color)]" aria-hidden="true"></i>Конфіденційність</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="col-span-full mt-0 text-[length:var(--font-size-small)] text-[var(--color-text-muted)] lg:col-span-1">Не є офіційним продуктом Mojang / Microsoft. Усі права належать їхнім власникам. © 2026 MineCalc UA</p>
+    </div>
+  </footer>
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/script.js" defer></script>
+  <script src="js/nether.js" defer></script>
+</body>
+</html>

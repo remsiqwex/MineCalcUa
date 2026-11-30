@@ -1,0 +1,18 @@
+{
+  "tools": [
+    { "id": "resources", "title": "Ресурси", "description": "Блоки, стаки й шалкери для будівлі", "url": "index.html#calculator", "status": "available" },
+    { "id": "nether", "title": "Конвертер", "description": "Координати Світ ↔ Незер", "url": "nether.html", "status": "available" },
+    { "id": "redstone", "title": "Редстоун", "description": "Затримки повторювачів", "url": "redstone.html", "status": "available" },
+    { "id": "recipes", "title": "Рецепти", "description": "Скільки сировини на крафт", "url": null, "status": "soon" },
+    { "id": "shapes", "title": "Фігури", "description": "Схеми кіл і сфер", "url": null, "status": "soon" },
+    { "id": "costs", "title": "Витрати", "description": "Ціна будівлі в ресурсах", "url": null, "status": "soon" }
+  ],
+  "reviews": [
+    { "author": "Oleh_Kraft", "initials": "ОК", "color": "#1d793b", "edition": "Java, виживання", "rating": 5, "text": "Конвертер координат врятував мій портал у Незері. Нарешті правильно рахує від'ємні значення." },
+    { "author": "MariBuilds", "initials": "МБ", "color": "#2563EB", "edition": "Bedrock, будівництво", "rating": 5, "text": "Порахувала шалкери для мега-бази за хвилину. Раніше сиділа з калькулятором у телефоні півгодини." },
+    { "author": "RedstoneSasha", "initials": "RS", "color": "#b91c1c", "edition": "Java, механізми", "rating": 4, "text": "Редстоун-помічник класний, але хочу ще калькулятор для ферм. Чекаю оновлення!" },
+    { "author": "Dasha_Nether", "initials": "ДН", "color": "#7c3aed", "edition": "Bedrock, пригоди", "rating": 5, "text": "Нарешті все українською: назви предметів такі самі, як у грі. Показую сайт молодшому брату." },
+    { "author": "Andrii_Sphere", "initials": "AS", "color": "#c2410c", "edition": "Java, креатив", "rating": 5, "text": "Калькулятор ресурсів — must have для великих будівель. Порахував купол обсерваторії за вечір." },
+    { "author": "Taras_Pixel", "initials": "ТП", "color": "#0e7490", "edition": "Java, сервер друзів", "rating": 5, "text": "Темна тема і жодної реклами — відкриваю на другому моніторі просто під час гри." }
+  ]
+}
