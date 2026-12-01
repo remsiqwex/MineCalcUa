@@ -25,7 +25,7 @@
   function applyTheme(theme) {
     const isDark = theme === "dark";
     root.classList.toggle("dark", isDark);
-    if (metaTheme) metaTheme.setAttribute("content", isDark ? "#121212" : "#ffffff");
+    if (metaTheme) metaTheme.setAttribute("content", isDark ? "#121212" : "#fff7f9");
     if (button) {
       button.setAttribute("aria-pressed", String(isDark));
       button.setAttribute("aria-label", isDark ? "Увімкнути світлу тему" : "Увімкнути темну тему");

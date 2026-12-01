@@ -9,15 +9,16 @@
      РГР: :root — світла тема, клас .dark на <html> — темна (Tailwind darkMode: "class") */
   color-scheme: light;
   --color-primary: #1d793b;
-  --color-accent: #c2185b;
-  --color-accent-rgb: 194, 24, 91;
+  /* Світла тема «Сакура»: ніжно-рожевий фон, акценти — фірмовий зелений (темніший відтінок для тексту, контраст ≥ 4.5:1) */
+  --color-accent: #166534;
+  --color-accent-rgb: 22, 101, 52;
   --color-cta: #2563EB;
-  --color-bg: #f6f7f3;
-  --color-bg-deep: #ffffff;
-  --color-surface: #e9ece4;
-  --color-text: #18181b;
-  --color-text-muted: #52525b;
-  --color-border: #71717a;
+  --color-bg: #fbeff2;
+  --color-bg-deep: #fff7f9;
+  --color-surface: #f5dde4;
+  --color-text: #2b1b21;
+  --color-text-muted: #6b5260;
+  --color-border: #8f7380;
   --icon-size: 1rem;
   --icon-color: var(--color-primary);
 
