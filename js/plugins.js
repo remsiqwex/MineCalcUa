@@ -3,17 +3,24 @@
    Swiper.js v11, Fancybox v5, Typed.js — Vanilla JS, без jQuery.
    ============================================= */
 
-/* ЛР №12: бібліотеки потрібні нижче першого екрана, тому вантажимо їх після події load —
-   вони більше не конкурують за мережу з LCP-зображенням hero. */
-const PLUGIN_CSS = [
-  "https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css",
-  "https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css",
-];
-const PLUGIN_JS = [
-  "https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js",
-  "https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js",
-  "https://cdn.jsdelivr.net/npm/typed.js@2.0.12/lib/typed.min.js",
-];
+/* РГР: кожна бібліотека завантажується лише тоді, коли вона потрібна:
+   Swiper — коли блок відгуків наближається до екрана, Fancybox — коли наближається галерея,
+   Typed.js — коли браузер вільний після завантаження сторінки.
+   Так на першому екрані немає важкого стороннього JS, і головний потік не блокується (Lighthouse TBT). */
+const CDN = {
+  swiper: {
+    css: "https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css",
+    js: "https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js",
+  },
+  fancybox: {
+    css: "https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css",
+    js: "https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js",
+  },
+  typed: { js: "https://cdn.jsdelivr.net/npm/typed.js@2.0.12/lib/typed.min.js" },
+};
+
+// Якщо користувач вимкнув анімації в системі, не запускаємо автопрокрутку та ефект друку
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function loadScript(src) {
   return new Promise((resolve, reject) => {
@@ -25,37 +32,62 @@ function loadScript(src) {
   });
 }
 
-function loadPlugins() {
-  PLUGIN_CSS.forEach((href) => {
+function loadPlugin(name) {
+  const lib = CDN[name];
+  if (lib.css) {
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = href;
+    link.href = lib.css;
     document.head.appendChild(link);
-  });
-  Promise.allSettled(PLUGIN_JS.map(loadScript)).then(initPlugins);
-}
-
-if (document.readyState === "complete") loadPlugins();
-else window.addEventListener("load", loadPlugins, { once: true });
-
-function initPlugins() {
-  // Якщо користувач вимкнув анімації в системі, не запускаємо автопрокрутку та ефект друку
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // ---------- 1. Swiper: слайдер відгуків ----------
-  // РГР: слайди рендерить js/data.js з data.json, тому Swiper стартує лише після події reviews:rendered
-  if (!document.querySelector(".reviews-swiper")) {
-    // на сторінці немає слайдера
-  } else if (!window.__reviewsRendered) {
-    document.addEventListener("reviews:rendered", () => initSwiper(reduceMotion), { once: true });
-  } else {
-    initSwiper(reduceMotion);
   }
-
-  initGallery();
-  initTyped(reduceMotion);
+  return loadScript(lib.js).catch(() => console.warn(name + " не завантажився з CDN"));
 }
 
+// Викликає callback, коли елемент за 300 px від видимої області (один раз)
+function whenNear(selector, callback) {
+  const el = document.querySelector(selector);
+  if (!el) return;
+  if (!("IntersectionObserver" in window)) { callback(); return; }
+  const observer = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      observer.disconnect();
+      callback();
+    }
+  }, { rootMargin: "300px" });
+  observer.observe(el);
+}
+
+// Викликає callback після події load, коли браузер вільний
+function whenIdle(callback) {
+  const run = () => ("requestIdleCallback" in window ? requestIdleCallback(callback, { timeout: 4000 }) : setTimeout(callback, 2000));
+  if (document.readyState === "complete") run();
+  else window.addEventListener("load", run, { once: true });
+}
+
+// ---------- Swiper: слайди рендерить js/data.js, тому чекаємо ще й події reviews:rendered ----------
+whenNear(".reviews-swiper", () => {
+  loadPlugin("swiper").then(() => {
+    if (window.__reviewsRendered) initSwiper(reduceMotion);
+    else document.addEventListener("reviews:rendered", () => initSwiper(reduceMotion), { once: true });
+  });
+});
+
+// ---------- Fancybox: галерея ----------
+let fancyboxReady = null;
+const loadGallery = () => fancyboxReady || (fancyboxReady = loadPlugin("fancybox").then(initGallery));
+whenNear("[data-fancybox]", loadGallery);
+// Клік по фото раніше, ніж Fancybox довантажився: не переходимо на файл, а відкриваємо галерею після завантаження
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("[data-fancybox]");
+  if (!link || typeof Fancybox !== "undefined") return;
+  event.preventDefault();
+  loadGallery().then(() => { if (typeof Fancybox !== "undefined") link.click(); else window.location.href = link.href; });
+});
+
+// ---------- Typed.js: ефект друку в заголовку ----------
+if (!reduceMotion && document.querySelector("#typed-text")) {
+  whenIdle(() => loadPlugin("typed").then(() => initTyped(reduceMotion)));
+}
 function initSwiper(reduceMotion) {
   if (typeof Swiper !== "undefined") {
     new Swiper(".reviews-swiper", {
