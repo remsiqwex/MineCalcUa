@@ -46,6 +46,7 @@ js/redstone.js         — калькулятор редстоуну
 js/validation.js       — валідація форми зворотного зв'язку
 js/plugins.js          — Swiper, Fancybox, Typed.js (після події load)
 js/embeds.js           — фасади YouTube / Google Maps, лінивий model-viewer
+js/motion.js           — моушн-ефекти (вимикаються з prefers-reduced-motion)
 js/script.js           — мобільне меню
 .github/workflows/deploy.yml — CI/CD
 ```

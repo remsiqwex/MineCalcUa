@@ -27,7 +27,7 @@ jobs:
         run: |
           for f in index.html nether.html redstone.html about.html feedback.html privacy.html \
                    css/style.css css/tailwind.css tailwind.config.js src/tailwind.input.css \
-                   js/theme.js js/script.js js/data.js js/plugins.js js/widget.js js/nether.js js/redstone.js js/validation.js js/embeds.js \
+                   js/theme.js js/script.js js/data.js js/plugins.js js/widget.js js/nether.js js/redstone.js js/validation.js js/embeds.js js/motion.js \
                    data/data.json robots.txt sitemap.xml; do
             test -f "$f" || { echo "::error::Missing file: $f"; exit 1; }
           done

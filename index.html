@@ -9,9 +9,17 @@
   <meta name="keywords" content="калькулятор майнкрафт, minecraft калькулятор українською, конвертер координат незер, калькулятор ресурсів minecraft, шалкери стаки калькулятор, редстоун помічник, генератор кіл майнкрафт, рецепти крафту майнкрафт">
   <title>Калькулятор Майнкрафт українською | MineCalc UA</title>
   <link rel="canonical" href="https://minecraftcalculationua228.vercel.app/">
-  <!-- РГР: банер hero (LCP-елемент) починає вантажитись паралельно з CSS і шрифтами -->
-  <link rel="preload" as="image" href="assets/images/hero-banner-800.webp" media="(max-width: 800px)" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/images/hero-banner.webp" media="(min-width: 801px)" fetchpriority="high">
+  <!-- РГР: банер hero (LCP) залежить від теми, тож preload додає скрипт, щоб не вантажити обидва зображення -->
+  <script>
+    window.HERO = { dark: ["hero-banner.webp", "hero-banner-800.webp"], light: ["hero-day.jpg", "hero-day-800.jpg"] };
+    (function () {
+      var pair = HERO[document.documentElement.classList.contains("dark") ? "dark" : "light"];
+      var link = document.createElement("link");
+      link.rel = "preload"; link.as = "image"; link.fetchPriority = "high";
+      link.href = "assets/images/" + pair[matchMedia("(max-width: 800px)").matches ? 1 : 0];
+      document.head.appendChild(link);
+    })();
+  </script>
   <link rel="icon" href="assets/images/favicon-64.png" type="image/png">
   <meta name="theme-color" content="#121212">
   <!-- Open Graph: як сайт виглядатиме при поширенні посилання -->
@@ -44,9 +52,9 @@
   <noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   </noscript>
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=5">
   <!-- ЛР №12: Tailwind зібрано у статичний файл замість Play CDN (124 КБ JS, що блокував рендер) -->
-  <link rel="stylesheet" href="css/tailwind.css?v=2">
+  <link rel="stylesheet" href="css/tailwind.css?v=4">
 </head>
 <body>
 
@@ -105,10 +113,22 @@
     <!-- Головний блок -->
     <section class="hero" aria-labelledby="hero-title">
       <!-- ЛР №12: фон hero — справжнє <img> (LCP-елемент видно браузеру одразу з HTML), на телефоні — версія 800 px -->
-      <picture>
-        <source media="(max-width: 800px)" srcset="assets/images/hero-banner-800.webp" width="800" height="388">
-        <img class="hero__bg" src="assets/images/hero-banner.webp" alt="" width="1600" height="776" fetchpriority="high">
-      </picture>
+      <picture id="hero-picture"></picture>
+      <script>
+        window.setHeroTheme = function (isDark) {
+          var picture = document.getElementById("hero-picture"), pair = HERO[isDark ? "dark" : "light"];
+          if (picture.dataset.file === pair[0]) return;
+          picture.dataset.file = pair[0];
+          // src задаємо після вставки в <picture>, інакше браузер завантажить і десктопну версію
+          var source = document.createElement("source"), img = document.createElement("img");
+          source.media = "(max-width: 800px)"; source.srcset = "assets/images/" + pair[1];
+          img.className = "hero__bg"; img.alt = ""; img.width = 1600; img.height = 776; img.fetchPriority = "high";
+          picture.replaceChildren(source, img);
+          img.src = "assets/images/" + pair[0];
+        };
+        setHeroTheme(document.documentElement.classList.contains("dark"));
+      </script>
+      <noscript><img class="hero__bg" src="assets/images/hero-banner.webp" alt="" width="1600" height="776"></noscript>
       <div class="hero__inner mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-0">
         <!-- Заголовок і вступний текст позначені як вступ секції. -->
         <header class="hero__text">
@@ -188,17 +208,17 @@
             <div class="flex flex-col gap-2">
               <label class="text-sm text-[var(--color-text-muted)]" for="calc-length">Довжина</label>
               <input class="calc-num min-h-[48px] w-full rounded-lg border-2 border-gray-600 bg-[var(--color-bg)] px-4 py-3 text-base text-[var(--color-text)] hover:border-gray-400 focus:outline-none focus-visible:border-blue-400 focus-visible:ring-4 focus-visible:ring-blue-500/30" id="calc-length" name="length" type="number" inputmode="numeric" min="1" max="256" step="1" value="10" required aria-describedby="calc-length-error" aria-invalid="false">
-              <p class="hidden text-sm text-red-700 dark:text-red-400" id="calc-length-error" aria-live="polite"></p>
+              <p class="hidden text-sm text-red-800 dark:text-red-400" id="calc-length-error" aria-live="polite"></p>
             </div>
             <div class="flex flex-col gap-2">
               <label class="text-sm text-[var(--color-text-muted)]" for="calc-width">Ширина</label>
               <input class="calc-num min-h-[48px] w-full rounded-lg border-2 border-gray-600 bg-[var(--color-bg)] px-4 py-3 text-base text-[var(--color-text)] hover:border-gray-400 focus:outline-none focus-visible:border-blue-400 focus-visible:ring-4 focus-visible:ring-blue-500/30" id="calc-width" name="width" type="number" inputmode="numeric" min="1" max="256" step="1" value="10" required aria-describedby="calc-width-error" aria-invalid="false">
-              <p class="hidden text-sm text-red-700 dark:text-red-400" id="calc-width-error" aria-live="polite"></p>
+              <p class="hidden text-sm text-red-800 dark:text-red-400" id="calc-width-error" aria-live="polite"></p>
             </div>
             <div class="flex flex-col gap-2">
               <label class="text-sm text-[var(--color-text-muted)]" for="calc-height">Висота</label>
               <input class="calc-num min-h-[48px] w-full rounded-lg border-2 border-gray-600 bg-[var(--color-bg)] px-4 py-3 text-base text-[var(--color-text)] hover:border-gray-400 focus:outline-none focus-visible:border-blue-400 focus-visible:ring-4 focus-visible:ring-blue-500/30" id="calc-height" name="height" type="number" inputmode="numeric" min="1" max="384" step="1" value="6" required aria-describedby="calc-height-error" aria-invalid="false">
-              <p class="hidden text-sm text-red-700 dark:text-red-400" id="calc-height-error" aria-live="polite"></p>
+              <p class="hidden text-sm text-red-800 dark:text-red-400" id="calc-height-error" aria-live="polite"></p>
             </div>
           </fieldset>
 
@@ -384,12 +404,13 @@
     </div>
   </footer>
 
-  <script src="js/theme.js?v=2" defer></script>
+  <script src="js/theme.js?v=5" defer></script>
   <script src="js/script.js" defer></script>
   <script src="js/data.js?v=3" defer></script>
   <!-- РГР: plugins.js вантажить Swiper і Fancybox, коли їхні блоки наближаються до екрана, Typed.js — коли браузер вільний -->
   <script src="js/plugins.js?v=3" defer></script>
   <script src="js/widget.js" defer></script>
   <script src="js/embeds.js" defer></script>
+  <script src="js/motion.js?v=1" defer></script>
 </body>
 </html>

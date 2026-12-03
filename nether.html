@@ -36,8 +36,8 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Unbounded:wght@600;700&amp;display=swap"></noscript>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="css/style.css?v=2">
-  <link rel="stylesheet" href="css/tailwind.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/tailwind.css?v=4">
 </head>
 <body>
 
@@ -114,7 +114,7 @@
           <label class="text-sm font-semibold" for="nether-paste">Швидке введення</label>
           <input class="min-h-[48px] w-full rounded-lg border-2 border-gray-600 bg-[var(--color-bg)] px-4 py-3 text-base text-[var(--color-text)] placeholder:text-gray-500 hover:border-gray-400 focus:outline-none focus-visible:border-blue-400 focus-visible:ring-4 focus-visible:ring-blue-500/30" id="nether-paste" type="text" autocomplete="off" spellcheck="false" maxlength="80" placeholder="Напр. 1250 64 -830 або /tp @s 1250 64 -830" aria-describedby="nether-paste-hint nether-paste-error" aria-invalid="false">
           <p class="text-xs text-[var(--color-text-muted)]" id="nether-paste-hint">Вставте три числа з екрана F3 або команду /tp — поля нижче заповняться самі.</p>
-          <p class="hidden text-sm text-red-700 dark:text-red-400" id="nether-paste-error" aria-live="polite"></p>
+          <p class="hidden text-sm text-red-800 dark:text-red-400" id="nether-paste-error" aria-live="polite"></p>
         </div>
 
         <fieldset class="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -122,17 +122,17 @@
           <div class="flex flex-col gap-2">
             <label class="text-sm text-[var(--color-text-muted)]" for="nether-x">X</label>
             <input class="coord min-h-[48px] w-full rounded-lg border-2 border-gray-600 bg-[var(--color-bg)] px-4 py-3 text-base text-[var(--color-text)] hover:border-gray-400 focus:outline-none focus-visible:border-blue-400 focus-visible:ring-4 focus-visible:ring-blue-500/30" id="nether-x" name="x" type="text" autocomplete="off" maxlength="14" value="1250" aria-describedby="nether-x-error" aria-invalid="false">
-            <p class="hidden text-sm text-red-700 dark:text-red-400" id="nether-x-error" aria-live="polite"></p>
+            <p class="hidden text-sm text-red-800 dark:text-red-400" id="nether-x-error" aria-live="polite"></p>
           </div>
           <div class="flex flex-col gap-2">
             <label class="text-sm text-[var(--color-text-muted)]" for="nether-y">Y (висота)</label>
             <input class="coord min-h-[48px] w-full rounded-lg border-2 border-gray-600 bg-[var(--color-bg)] px-4 py-3 text-base text-[var(--color-text)] hover:border-gray-400 focus:outline-none focus-visible:border-blue-400 focus-visible:ring-4 focus-visible:ring-blue-500/30" id="nether-y" name="y" type="text" autocomplete="off" maxlength="10" value="64" aria-describedby="nether-y-error" aria-invalid="false">
-            <p class="hidden text-sm text-red-700 dark:text-red-400" id="nether-y-error" aria-live="polite"></p>
+            <p class="hidden text-sm text-red-800 dark:text-red-400" id="nether-y-error" aria-live="polite"></p>
           </div>
           <div class="flex flex-col gap-2">
             <label class="text-sm text-[var(--color-text-muted)]" for="nether-z">Z</label>
             <input class="coord min-h-[48px] w-full rounded-lg border-2 border-gray-600 bg-[var(--color-bg)] px-4 py-3 text-base text-[var(--color-text)] hover:border-gray-400 focus:outline-none focus-visible:border-blue-400 focus-visible:ring-4 focus-visible:ring-blue-500/30" id="nether-z" name="z" type="text" autocomplete="off" maxlength="14" value="-830" aria-describedby="nether-z-error" aria-invalid="false">
-            <p class="hidden text-sm text-red-700 dark:text-red-400" id="nether-z-error" aria-live="polite"></p>
+            <p class="hidden text-sm text-red-800 dark:text-red-400" id="nether-z-error" aria-live="polite"></p>
           </div>
         </fieldset>
 
@@ -165,7 +165,7 @@
             <input class="min-h-[44px] w-full min-w-0 rounded-lg border-2 border-gray-600 bg-[var(--color-bg)] px-3 py-2 text-base text-[var(--color-text)] placeholder:text-gray-500 focus:outline-none focus-visible:border-blue-400 focus-visible:ring-4 focus-visible:ring-blue-500/30" id="portal-name" type="text" maxlength="30" placeholder="Напр. База біля моря" aria-describedby="portal-name-error" aria-invalid="false">
             <button class="min-h-[44px] shrink-0 rounded-lg border-2 border-[var(--color-border)] px-4 font-semibold hover:border-[var(--color-accent)]" type="submit">Зберегти</button>
           </div>
-          <p class="hidden text-sm text-red-700 dark:text-red-400" id="portal-name-error" aria-live="polite"></p>
+          <p class="hidden text-sm text-red-800 dark:text-red-400" id="portal-name-error" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -229,8 +229,9 @@
     </div>
   </footer>
 
-  <script src="js/theme.js?v=2" defer></script>
+  <script src="js/theme.js?v=5" defer></script>
   <script src="js/script.js" defer></script>
   <script src="js/nether.js" defer></script>
+  <script src="js/motion.js?v=1" defer></script>
 </body>
 </html>

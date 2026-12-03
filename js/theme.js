@@ -25,7 +25,8 @@
   function applyTheme(theme) {
     const isDark = theme === "dark";
     root.classList.toggle("dark", isDark);
-    if (metaTheme) metaTheme.setAttribute("content", isDark ? "#121212" : "#fff7f9");
+    if (window.setHeroTheme) window.setHeroTheme(isDark); // банер головної: ніч / день
+    if (metaTheme) metaTheme.setAttribute("content", isDark ? "#121212" : "#fdeaf0");
     if (button) {
       button.setAttribute("aria-pressed", String(isDark));
       button.setAttribute("aria-label", isDark ? "Увімкнути світлу тему" : "Увімкнути темну тему");
@@ -38,8 +39,25 @@
   if (button) {
     button.addEventListener("click", () => {
       const next = root.classList.contains("dark") ? "light" : "dark";
-      applyTheme(next);
       saveTheme(next);
+      // Без підтримки View Transitions або з вимкненими анімаціями тема змінюється одразу
+      if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        applyTheme(next);
+        return;
+      }
+      const box = button.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.classList.add("theme-switching");
+      const transition = document.startViewTransition(() => applyTheme(next));
+      transition.ready.then(() => {
+        root.animate(
+          { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 650, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" }
+        );
+      }).catch(() => {}); // швидкий повторний клік пропускає анімацію
+      transition.finished.catch(() => {}).then(() => root.classList.remove("theme-switching"));
     });
   }
 
