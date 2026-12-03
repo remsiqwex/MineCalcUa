@@ -500,3 +500,35 @@ h1, h2, h3 {
 /* Зміна теми: нова тема розкривається колом від кнопки (View Transitions) */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 .theme-switching, .theme-switching * { transition: none !important; }
+/* Пелюстки / світлячки тлом внутрішніх сторінок */
+.motion-canvas--page { position: fixed; z-index: -1; width: 100%; height: 100%; opacity: 0.75; }
+
+/* «Чому MineCalc UA»: піксельні кубики над перевагами */
+.benefits__item::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin-bottom: 12px;
+  background: var(--color-accent);
+  box-shadow: inset -5px -5px 0 rgb(0 0 0 / 0.25), inset 4px 4px 0 rgb(255 255 255 / 0.25);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .benefits__item::before { animation: motion-float 2.6s ease-in-out infinite; }
+  .benefits__item:nth-child(2)::before { animation-delay: -0.65s; }
+  .benefits__item:nth-child(3)::before { animation-delay: -1.3s; }
+  .benefits__item:nth-child(4)::before { animation-delay: -1.95s; }
+  .benefits__item:hover::before { animation: motion-spin 0.7s linear infinite; }
+
+  /* Картки підсвічуються й піднімаються */
+  .benefits__item, main article, main details, main li.border { transition-property: box-shadow, translate, border-color, scale; transition-duration: 0.25s; }
+  .benefits__item:hover, main article:hover, main details:hover, main li.border:hover { translate: 0 -6px; box-shadow: 0 0 0 2px var(--color-accent), 0 12px 24px rgb(0 0 0 / 0.18); }
+
+  /* Заголовки: смужка, що «дихає» */
+  main h1::after, .section-title::after { content: ""; display: block; width: 56px; height: 5px; margin-top: 8px; background: var(--color-accent); animation: motion-stretch 2.4s ease-in-out infinite; }
+}
+
+@keyframes motion-float { 50% { translate: 0 -7px; rotate: 12deg; } }
+@keyframes motion-spin { to { rotate: 360deg; } }
+@keyframes motion-stretch { 50% { width: 110px; } }

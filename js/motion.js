@@ -70,7 +70,7 @@
 
   // ---------- 2. 3D-нахил карток (лише миша) ----------
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    const TILT = ".tile:not(.tile--soon), .tools article, main > section article:not(.swiper article), [data-fancybox], main li.border";
+    const TILT = ".tile:not(.tile--soon), .tools article, main > section article:not(.swiper article), [data-fancybox], main li.border, .benefits__item";
     let current = null;
 
     const reset = (el) => {
@@ -92,7 +92,19 @@
     document.addEventListener("pointerleave", () => { if (current) { reset(current); current = null; } });
   }
 
-  // ---------- 3. Поява блоків під час прокрутки ----------
+  // ---------- 3. Поява блоків (під час прокрутки та при відкритті внутрішніх сторінок) ----------
+  const BLOCKS = ".benefits__intro, .benefits__item, .tools li, main > section:not(.hero) > :not(.sr-only):not(.swiper), main article:not(.swiper article), main details, main > section:not(.hero), main > div > *";
+  // лише «листки»: якщо в блоці є менші блоки, анімуються вони, а не обгортка
+  const blocks = [...document.querySelectorAll(BLOCKS)].filter((el) => !el.querySelector(BLOCKS) && !el.closest(".hero, .swiper, .sr-only"));
+
+  // На сторінках без hero видимі блоки «вискакують» по черзі (без прозорості, щоб не псувати LCP)
+  if (!document.querySelector(".hero")) {
+    [...document.querySelectorAll("main h1"), ...blocks]
+      .filter((el) => el.getBoundingClientRect().top < window.innerHeight)
+      .forEach((el, i) => el.animate([{ translate: "0 44px", scale: 0.94 }, { translate: "0 0", scale: 1 }],
+        { duration: 600, delay: Math.min(i, 8) * 90, easing: "cubic-bezier(.2,1.5,.4,1)", fill: "backwards" }));
+  }
+
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.filter((entry) => entry.isIntersecting).forEach((entry, index) => {
@@ -102,9 +114,9 @@
       });
     }, { rootMargin: "0px 0px -40px" });
 
-    document.querySelectorAll("main > section:not(.hero) > :not(.sr-only):not(.swiper), .tools li").forEach((el) => {
+    blocks.forEach((el) => {
       // ховаємо лише те, що ще нижче екрана: видиме не блимає і не псує LCP
-      if (el.getBoundingClientRect().top < window.innerHeight || el.querySelector(".tools li")) return;
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
       el.classList.add("motion-wait");
       observer.observe(el);
       el.addEventListener("animationend", (event) => {
@@ -145,12 +157,15 @@
   // ---------- 5. Пелюстки / світлячки в hero ----------
   function startParticles() {
     const hero = document.querySelector(".hero");
-    if (!hero || !("IntersectionObserver" in window)) return;
+    const host = hero || document.body; // без hero пелюстки летять тлом усієї сторінки
+    const width = () => (hero ? hero.clientWidth : root.clientWidth);
+    const height = () => (hero ? hero.clientHeight : window.innerHeight);
+    if (!("IntersectionObserver" in window)) return;
 
     const canvas = document.createElement("canvas");
-    canvas.className = "motion-canvas";
+    canvas.className = hero ? "motion-canvas" : "motion-canvas motion-canvas--page";
     canvas.setAttribute("aria-hidden", "true");
-    hero.append(canvas);
+    host.append(canvas);
     const ctx = canvas.getContext("2d");
     const mouse = { x: -999, y: -999 };
     let items = [];
@@ -163,9 +178,9 @@
     });
 
     function resize() {
-      canvas.width = hero.clientWidth;
-      canvas.height = hero.clientHeight;
-      items = Array.from({ length: canvas.width < 700 ? 16 : 34 }, spawn);
+      canvas.width = width();
+      canvas.height = height();
+      items = Array.from({ length: canvas.width < 700 ? 16 : hero ? 34 : 28 }, spawn);
     }
 
     function draw(time) {
@@ -204,15 +219,17 @@
     }
 
     const run = () => { if (!frame) frame = requestAnimationFrame(draw); };
-    new IntersectionObserver((entries) => { visible = entries[entries.length - 1].isIntersecting; if (visible) run(); }).observe(hero);
-    new ResizeObserver(() => { if (canvas.width !== hero.clientWidth || canvas.height !== hero.clientHeight) resize(); }).observe(hero);
+    new IntersectionObserver((entries) => { visible = entries[entries.length - 1].isIntersecting; if (visible) run(); }).observe(host);
+    const fit = () => { if (canvas.width !== width() || canvas.height !== height()) resize(); };
+    window.addEventListener("resize", fit, { passive: true });
+    new ResizeObserver(fit).observe(host);
     document.addEventListener("visibilitychange", run);
-    hero.addEventListener("pointermove", (event) => {
-      const box = hero.getBoundingClientRect();
+    host.addEventListener("pointermove", (event) => {
+      const box = canvas.getBoundingClientRect();
       mouse.x = event.clientX - box.left;
       mouse.y = event.clientY - box.top;
     }, { passive: true });
-    hero.addEventListener("pointerleave", () => { mouse.x = mouse.y = -999; });
+    host.addEventListener("pointerleave", () => { mouse.x = mouse.y = -999; });
   }
 
   // Декор запускаємо, коли сторінка вже завантажена і браузер вільний
