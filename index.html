@@ -113,17 +113,18 @@
     <!-- Головний блок -->
     <section class="hero" aria-labelledby="hero-title">
       <!-- ЛР №12: фон hero — справжнє <img> (LCP-елемент видно браузеру одразу з HTML), на телефоні — версія 800 px -->
-      <picture id="hero-picture"></picture>
+      <div id="hero-picture"></div>
       <script>
         window.setHeroTheme = function (isDark) {
-          var picture = document.getElementById("hero-picture"), pair = HERO[isDark ? "dark" : "light"];
-          if (picture.dataset.file === pair[0]) return;
-          picture.dataset.file = pair[0];
+          var box = document.getElementById("hero-picture"), pair = HERO[isDark ? "dark" : "light"];
+          if (box.dataset.file === pair[0]) return;
+          box.dataset.file = pair[0];
           // src задаємо після вставки в <picture>, інакше браузер завантажить і десктопну версію
-          var source = document.createElement("source"), img = document.createElement("img");
+          var picture = document.createElement("picture"), source = document.createElement("source"), img = document.createElement("img");
           source.media = "(max-width: 800px)"; source.srcset = "assets/images/" + pair[1];
           img.className = "hero__bg"; img.alt = ""; img.width = 1600; img.height = 776; img.fetchPriority = "high";
-          picture.replaceChildren(source, img);
+          picture.append(source, img);
+          box.replaceChildren(picture);
           img.src = "assets/images/" + pair[0];
         };
         setHeroTheme(document.documentElement.classList.contains("dark"));
